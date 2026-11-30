@@ -15,6 +15,8 @@ const CLIENT_LOGOS = [
   { name: "Microsoft", src: "/logos/microsoftdc.png" },
   { name: "Verizon", src: "/logos/verizondc.png" },
   { name: "VUIM", src: "/logos/vuimdc.png", scale: 1.3 },
+  { name: "Jaquars", src: "/logos/jaquar.png",  },
+
 ];
 
 // Step 2: Narrower slots = smaller gap between logos
