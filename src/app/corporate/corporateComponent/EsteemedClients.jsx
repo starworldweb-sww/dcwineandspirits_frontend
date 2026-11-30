@@ -2,9 +2,6 @@ import Image from "next/image";
 
 const MAROON = "#98022e";
 
-// Step 1: Logo list - files live in public/logos, so the path starts with /logos
-// "scale" is optional (default 1). Use it to enlarge logos that have a lot of
-// empty space inside their image, so every logo looks about the same size.
 const CLIENT_LOGOS = [
   { name: "9PG", src: "/logos/9pgdc.png" },
   { name: "Amazon", src: "/logos/amazon.png" },
