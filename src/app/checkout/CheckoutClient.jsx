@@ -1914,7 +1914,7 @@ const CheckoutClient = () => {
                   <div
                     className={`transition-opacity`}
                   >
-                    <label className="flex items-center gap-2 mb-5 cursor-pointer">
+                    {/* <label className="flex items-center gap-2 mb-5 cursor-pointer">
                       <input
                         type="checkbox"
                         checked={shippingSameAsBilling}
@@ -1928,7 +1928,7 @@ const CheckoutClient = () => {
                       <span className="text-[13px] font-medium">
                         My billing and shipping address are the same
                       </span>
-                    </label>
+                    </label> */}
 
                     {isLoggedIn && addresses && addresses.length > 0 && !shippingSameAsBilling && (
                       <div className="mb-5 space-y-3">

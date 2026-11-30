@@ -13,30 +13,32 @@ import {
   TreePine,
   Gem,
   Handshake,
+  Leaf, // Thanksgiving icon
 } from "lucide-react";
 import { GiPumpkinLantern } from "react-icons/gi";
 import { useOccasionMenu } from "@/app/api/hooks/category/useOccasionMenu";
 
 // Step 1: Keyword -> Icon mapping.
-// Naya occasion aaye toh bas yahan ek line add karo.
-// Order matter karta hai: pehle match hone wala keyword jeetega.
+// To support a new occasion, just add one line here.
+// Order matters: the first matching keyword wins.
 const ICON_RULES = [
+  { keywords: ["thanksgiving"], icon: Leaf },
   { keywords: ["halloween", "pumpkin"], icon: GiPumpkinLantern },
   { keywords: ["christmas", "xmas", "holiday"], icon: TreePine },
   { keywords: ["graduation", "graduate"], icon: GraduationCap },
   { keywords: ["birthday"], icon: Cake },
-  { keywords: ["wedding"], icon: Gem }, // Wedding ke liye Gem icon
-  { keywords: ["corporate"], icon: Handshake }, // Corporate ke liye Handshake icon
+  { keywords: ["wedding"], icon: Gem },
+  { keywords: ["corporate"], icon: Handshake },
   { keywords: ["anniversary", "valentine", "love"], icon: Heart },
   { keywords: ["housewarming", "house-warming", "new-home", "home"], icon: Home },
   { keywords: ["cocktail", "party", "happy-hour"], icon: Martini },
   { keywords: ["new-year", "newyear"], icon: Sparkles },
 ];
 
-// Step 2: Koi keyword match na ho toh ye default icon dikhega
+// Step 2: Default icon when no keyword matches
 const DEFAULT_ICON = Gift;
 
-// Step 3: Label + slug se sahi icon dhundhne wala helper function
+// Step 3: Helper to find the right icon from label + slug
 const getIconForOccasion = (label = "", slug = "") => {
   const searchText = `${label} ${slug}`.toLowerCase();
 
@@ -62,46 +64,29 @@ const OccasionBar = ({ data, isLoading: propLoading, isError: propError }) => {
 
   return (
     <div className="w-full bg-[#f2f2f2] border-y border-gray-200 px-3 2xl:px-32 hidden md:block">
-      {/* 👇 CHANGED: flex-wrap hata kar flex-nowrap + overflow-x-auto lagaya
-          (items ek hi line mein rahenge, jagah kam ho to scroll hoga, scrollbar hidden hai) */}
+      {/* flex-nowrap + overflow-x-auto: items stay on one line, scrollbar hidden */}
       <div className="flex flex-nowrap items-center justify-between gap-x-3 overflow-x-auto py-2 2xl:py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {occasions.map((occasion, index) => {
-          const active = index === 0;
+        {occasions.map((occasion) => {
           const label = occasion.title || occasion.label || occasion.heading;
-          const apiSlug = occasion.seo_url || occasion.custom_url || occasion.href;
+          const slug = occasion.seo_url || occasion.custom_url || occasion.href;
 
-          // 👇 CHANGED: forced corporate slug hata diya, ab har occasion API ka slug use karta hai
-          const slug = apiSlug;
+          // Icon is decided by name/slug
+          const Icon = getIconForOccasion(label, slug);
 
-          // Icon ab index se nahi, naam/slug se decide hoga
-          const Icon = getIconForOccasion(label, apiSlug);
-
-          // react-icons filled hote hain, isliye pumpkin pe strokeWidth nahi lagate
+          // react-icons are filled, so no strokeWidth for the pumpkin
           const strokeProps =
-            Icon === GiPumpkinLantern
-              ? {}
-              : { strokeWidth: active ? 2 : 1.5 };
+            Icon === GiPumpkinLantern ? {} : { strokeWidth: 2 };
 
           return (
             <div
               key={occasion.id || label}
-              // 👇 CHANGED: shrink-0 add kiya taaki item dabe/toote nahi
               className="flex shrink-0 items-center pr-3 border-r border-gray-300 last:border-r-0 last:pr-0"
             >
               <Link
                 href={`/${slug}`}
-                // 👇 CHANGED: text-[14px] ki jagah responsive size (lg: 12px, xl: 13px, 2xl: 14px)
-                className={`flex font-sumana items-center gap-1.5 text-[12px] xl:text-[13px] 2xl:text-[14px] font-serif tracking-wide uppercase whitespace-nowrap transition-colors ${
-                  active
-                    ? "text-[#98022e] font-bold"
-                    : "text-[#2b2b2b] font-normal hover:text-[#98022e]"
-                }`}
+                className="relative flex font-sumana items-center gap-1.5 font-serif tracking-wide uppercase whitespace-nowrap transition-colors text-[14px] xl:text-[15px] 2xl:text-[16px] font-bold text-[#98022e]"
               >
-                <Icon
-                  size={16}
-                  {...strokeProps}
-                  className="text-[#98022e]"
-                />
+                <Icon size={18} {...strokeProps} className="text-[#98022e]" />
                 {label}
               </Link>
             </div>
