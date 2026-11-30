@@ -20,6 +20,7 @@ import ProductViewTabs from "./components/ProductViewsTabs";
 import AgeVerificationGate from "./components/AgeVerification";
 import OfflineBanner from "./components/OfflineBanner";
 import { generateOnlineStoreSchema } from "@/libs/onlineStoreSchema";
+import NewsAlert from "./components/NewsAlert";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -165,7 +166,7 @@ export default async function RootLayout({ children }) {
         {/* End Google Tag Manager (noscript) */}
 
         <Provider>
-       
+          <NewsAlert/>
           <GoToTopButton />
           <AgeVerificationGate />
           <PhoneHeader />
