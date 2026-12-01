@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import Image from "next/image";
-import { Upload, X, ChevronDown, Download, Star, Headset } from "lucide-react";
+import { Upload, X, ChevronDown, Download, Star, Headset, Check, ArrowRight } from "lucide-react";
 import { Sumana } from "next/font/google";
 import { useUser } from "@/app/api/hooks/useAuth";
 import Link from "next/link";
@@ -102,17 +102,27 @@ const SHIPPING_CONTENT_HTML = `
 `;
 
 const ASSISTANCE_BOX = {
-  heading: "Need Assistance with Payments or Bulk Orders?",
-  textBeforeLink:
-    "If you encounter any issues with online payments or wish to place a bulk order, please ",
-  linkText: "Download Bulk Order Form",
-  linkHref: "/bulk-order-form.xlsx",
-  downloadName: "Bulk-Order-Form.xlsx",
-  textBetweenLinkAndEmail: ". Complete the form and send it to ",
+  heading: "Need Help With Bulk Orders / Sending Gifts to Multiple U.S. Addresses?",
+  intro:
+    "Sending this gift to several people? We handle multi-address orders by invoice, so you don't need to check out once per recipient.",
+  steps: [
+    { text: "Download the bulk order form" },
+    { text: "Add addresses and gift messages, then email it to", showEmail: true },
+    { text: "Pay our invoice and we deliver to every address" },
+  ],
+  ticks: [
+    "Secure payment by invoice",
+    "Delivery to multiple addresses in states where wine shipping is permitted",
+    "A separate gift message for each recipient",
+    "Tracking for every shipment",
+  ],
   email: "contact@dcwineandspirits.com",
   emailHref: "mailto:contact@dcwineandspirits.com",
-  textAfterEmail:
-    ". We will promptly provide you with an invoice for convenient payment.",
+  buttonText: "Download Bulk Order Form (Excel)",
+  buttonHref: "/bulk-order-form.xlsx",
+  downloadName: "Bulk-Order-Form.xlsx",
+  corporateText: "Corporate gifting options",
+  corporateHref: "/corporate",
 };
 
 const DescriptionAndReview = ({ product = {} }) => {
@@ -710,42 +720,89 @@ useEffect(() => {
         })}
       </div>
 
-      {/* Assistance / bulk order box */}
-      <div className="mt-6 mx-1 sm:mx-0 rounded-lg sm:rounded-none border border-gray-200 bg-[#f8f8f8]">
-        <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 py-6 px-5 sm:px-8">
-          {/* Icon badge — left anchor, replaces the generic centered-text feel */}
-          <div className="flex-shrink-0 w-11 h-11 rounded-full bg-[#98022e]/10 flex items-center justify-center">
-            <Headset size={20} className="text-[#98022e]" strokeWidth={2} />
-          </div>
 
-          <div className="flex-1 min-w-0">
-            <h3 className="text-base font-bold text-black mb-1">
+      
+             {/* Assistance / bulk order box */}
+          {/* Assistance / bulk order box */}
+         {/* Assistance / bulk order box */}
+            {/* Assistance / bulk order box */}
+           {/* Assistance / bulk order box */}
+      <div className="mt-8 mx-1 sm:mx-0 rounded-2xl border border-[#e8dfd6] bg-[#faf6f1] text-[#1f1a17]">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 p-6 sm:p-10">
+          {/* Left: text, ticks, actions */}
+          <div className="flex flex-col items-start">
+            <h3 className="text-xl sm:text-2xl font-bold leading-snug text-[#1f1a17]">
               {ASSISTANCE_BOX.heading}
             </h3>
-            <p className="text-[14px] leading-6 text-gray-600">
-              {ASSISTANCE_BOX.textBeforeLink}
-              <a
-                href={ASSISTANCE_BOX.emailHref}
-                className="text-[#98022e] font-medium hover:underline"
-              >
-                {ASSISTANCE_BOX.email}
-              </a>
-              {ASSISTANCE_BOX.textAfterEmail}
+            <p className="mt-3 text-[15px] sm:text-base leading-7 text-[#3d3632] max-w-xl">
+              {ASSISTANCE_BOX.intro}
             </p>
+
+            <ul className="mt-6 flex flex-col gap-3">
+              {ASSISTANCE_BOX.ticks.map((tick) => (
+                <li
+                  key={tick}
+                  className="flex items-start gap-3 text-[15px] leading-6 text-[#1f1a17]"
+                >
+                  <Check
+                    size={18}
+                    strokeWidth={3}
+                    className="flex-shrink-0 mt-0.5 text-[#2f7d4a]"
+                  />
+                  <span>{tick}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-8 flex flex-col sm:flex-row sm:items-center items-start gap-4 sm:gap-6">
+              <a
+                href={ASSISTANCE_BOX.buttonHref}
+                download={ASSISTANCE_BOX.downloadName}
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#6b1a2c] text-white hover:bg-black transition-colors px-6 py-3.5 text-[13px] font-bold uppercase tracking-wide whitespace-nowrap"
+              >
+                <Download size={16} strokeWidth={2.25} />
+                {ASSISTANCE_BOX.buttonText}
+              </a>
+
+              <Link
+                href={ASSISTANCE_BOX.corporateHref}
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-white text-[#6b1a2c] hover:bg-black transition-colors px-2 py-3.5 text-[13px] font-bold uppercase tracking-wide whitespace-nowrap border-[#6b1a2c] border-1"
+              >
+                {ASSISTANCE_BOX.corporateText}
+                <ArrowRight
+                  size={16}
+                  className="transition-transform group-hover:translate-x-0.5"
+                />
+              </Link>
+            </div>
           </div>
 
-          {/* Bulk order form download CTA */}
-          <a
-            href={ASSISTANCE_BOX.linkHref}
-            download={ASSISTANCE_BOX.downloadName}
-            className="flex-shrink-0 inline-flex items-center justify-center gap-2 border border-[#98022e] text-[#98022e] hover:bg-[#98022e] hover:text-white transition-all px-5 py-2.5 text-[13px] font-semibold uppercase tracking-wide whitespace-nowrap hover:rounded-xl"
-          >
-            <Download size={15} strokeWidth={2} />
-            {ASSISTANCE_BOX.linkText}
-          </a>
+          {/* Right: steps */}
+          <ol className="flex flex-col gap-3 justify-center">
+            {ASSISTANCE_BOX.steps.map((step, i) => (
+              <li
+                key={i}
+                className="flex items-center gap-4 rounded-xl bg-white border border-[#eadfd6] px-5 py-4"
+              >
+                <span className="flex-shrink-0 w-10 h-10 rounded-full bg-[#6b1a2c] text-white text-[15px] font-bold flex items-center justify-center">
+                  {i + 1}
+                </span>
+                <div className="min-w-0 text-base leading-6">
+                  <p className="text-[#1f1a17] font-medium">{step.text}</p>
+                  {step.showEmail && (
+                    <a
+                      href={ASSISTANCE_BOX.emailHref}
+                      className="block mt-0.5 font-semibold text-[#6b1a2c] underline underline-offset-2 hover:text-black break-words"
+                    >
+                      {ASSISTANCE_BOX.email}
+                    </a>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
-
       <style jsx global>{`
         .product-description-text h2,
         .shipping-content-text h2 {

@@ -287,8 +287,7 @@ export default function ProductMain({ product }) {
     }
   };
 
- const handleWriteReviewClick = () => {
-  window.dispatchEvent(new CustomEvent("open-review-section"));
+ const handleWriteReviewClick = () => {  window.dispatchEvent(new CustomEvent("open-review-section"));
 };
 
   useEffect(() => {
@@ -625,7 +624,6 @@ export default function ProductMain({ product }) {
                             <div className="flex items-center gap-2 mb-1">
                               {label}
                             <span className="text-sm text-gray-500 block font-semibold mb-1 ">(Max 100 Characters)</span>
-                              
                            </div>
                             
                             <textarea
@@ -639,7 +637,8 @@ export default function ProductMain({ product }) {
                               placeholder={opt.name}
                               className="block w-full h-[100px] lg:h-[120px] p-3 border border-gray-300 bg-white rounded-sm shadow-sm focus:ring-1 focus:ring-[#c99000] focus:border-[#c99000] outline-none transition-all resize-y text-gray-600 italic"
                             />
-                           
+                               <span className="text-[#98022fc8] ml-1 font-bold text-[12px] italic">Free Gift Card Included</span>
+
                           </div>
                         );
                       }
