@@ -199,7 +199,7 @@ export default async function ProductsSlugPage({ params }) {
 
   const pageParams = Array.from({ length: currentPage }, (_, i) => i + 1);
   const filter = {};
-  const limit = 48;
+  const limit = 96 ;
 
   const queryKey = [...productKeys.bySlugOrId(slug), filter, limit];
 

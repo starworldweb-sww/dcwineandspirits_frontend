@@ -80,7 +80,7 @@ const showSnow = slugStr === SNOW_SLUG && !search;
 
   const [isFilterDrawerOpen, setIsFilterDrawerOpen] = useState(false);
 
-  const [limit, setLimit] = useState(48);
+  const [limit, setLimit] = useState(96);
 
   const [sort, setSort] = useState("");
 

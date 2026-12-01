@@ -486,7 +486,7 @@ const CheckoutClient = () => {
     () => cartItems.map((i) => i.product_id).sort((a, b) => a - b),
     [cartItems]
   );
- 
+
   const { data: shippingRate, isLoading: shippingRateLoading } = useshippingRate({
     countryId: effectiveCountryId || 223,
     zoneId: effectiveZoneId,
@@ -533,7 +533,8 @@ const CheckoutClient = () => {
   })();
 
   const selectedShipping = SHIPPING_METHODS.find((r) => r.name === shippingMethod);
-  const shippingCost = selectedShipping ? selectedShipping?.price * cartTotalQty : 0;
+  const shippingCost = selectedShipping ? Number(selectedShipping.price) : 0;
+   
   const taxRate = 0.0625;
   const tax = subTotal * taxRate;
 
