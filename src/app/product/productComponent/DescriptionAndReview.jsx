@@ -766,7 +766,7 @@ useEffect(() => {
 
               <Link
                 href={ASSISTANCE_BOX.corporateHref}
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-white text-[#6b1a2c] hover:bg-black transition-colors px-2 py-3.5 text-[13px] font-bold uppercase tracking-wide whitespace-nowrap border-[#6b1a2c] border-1"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-white text-[#6b1a2c] hover:bg-black hover:text-white transition-colors px-2 py-3.5 text-[13px] font-bold uppercase tracking-wide whitespace-nowrap border-[#6b1a2c] border-1"
               >
                 {ASSISTANCE_BOX.corporateText}
                 <ArrowRight
