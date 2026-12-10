@@ -2,11 +2,16 @@
 
 import React, { useState } from "react";
 import { MapPin, Phone, Mail } from "lucide-react";
+// STEP 1: Icons for the new bulk order card
+import { FiDownload, FiSend } from "react-icons/fi";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import ProductsHeader from "@/app/components/TittleAndBreadcrumb";
 import { useContactpost } from "../api/hooks/useContact";
 import { toast } from "sonner";
+// STEP 2: Reuse the same popup that the corporate page uses
+// (keep the "Sumbit" spelling, it matches your file name)
+import BulkSubmitPopUp from "../corporate/corporateComponent/BulkSumbitPopUp";
 
 // --- BRAND ACCENT ---
 const ACCENT = "#8c1a3c";
@@ -30,7 +35,9 @@ const validationSchema = Yup.object({
 });
 
 const ContactClient = () => {
-  
+  // STEP 3: Controls whether the bulk order popup is visible
+  const [showBulkPopup, setShowBulkPopup] = useState(false);
+
   const {mutate:contactSubmit, isPending } = useContactpost()
   const formik = useFormik({
     initialValues: {
@@ -123,6 +130,44 @@ const ContactClient = () => {
                 contact@dcwineandspirits.com
               </p>
             </div>
+          </div>
+
+          {/* STEP 4: NEW bulk order card (different layout from the corporate page:
+              dark card, centered text, buttons stacked) */}
+          <div
+            className="rounded-md p-6 text-center font-hind-madurai text-white"
+            style={{ backgroundColor: ACCENT }}
+          >
+            <p className="text-[11px] uppercase tracking-[2px] text-white/70 mb-2">
+              Corporate &amp; Bulk Orders
+            </p>
+            <h3 className="text-[20px] font-bold leading-tight mb-2">
+              Got a Bigger Order in Mind?            </h3>
+            <p className="text-[13px] text-white/80 mb-5">
+              Download our form, fill it in, and send it to us for a custom
+              bulk quote.
+            </p>
+
+            {/* Button 1: downloads the same Excel file as the corporate page */}
+            <a
+              href="/bulk-order-form.xlsx"
+              download="bulk_order_form.xlsx"
+              className="flex w-full items-center justify-center gap-2 bg-white py-3 text-[13px] font-semibold no-underline transition-opacity hover:opacity-90"
+              style={{ color: ACCENT }}
+            >
+              <FiDownload size={15} />
+              Download Bulk Order Form
+            </a>
+
+            {/* Button 2: opens the popup */}
+            <button
+              type="button"
+              onClick={() => setShowBulkPopup(true)}
+              className="mt-3 flex w-full cursor-pointer items-center justify-center gap-2 border border-white bg-transparent py-3 text-[13px] font-semibold text-white transition-colors hover:bg-white/10"
+            >
+              <FiSend size={14} />
+              Submit Bulk Order Form
+            </button>
           </div>
         </div>
 
@@ -218,6 +263,12 @@ const ContactClient = () => {
           </form>
         </div>
       </div>
+
+      {/* STEP 5: The popup itself (hidden until showBulkPopup becomes true) */}
+      <BulkSubmitPopUp
+        open={showBulkPopup}
+        onClose={() => setShowBulkPopup(false)}
+      />
     </div>
   );
 };

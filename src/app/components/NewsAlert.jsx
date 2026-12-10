@@ -1,17 +1,18 @@
-// NewsAlert.jsx - everything in one file, no library needed (Next.js + Tailwind)
 const NewsAlert = () => {
+  
   const items = [
-    "Same-day delivery may be limited during the holiday season. Please check with us for availability before ordering.",
+    "Christmas delivery: order by [Dec 18]",
+    "Express Christmas shipping to [Dec 21]",
+    "Free gift message card with every order",
+    "New Year's Eve: order by [Dec 23]",
+    "Shipped by UPS - Most US states",
   ];
 
-  const speed = 65; // seconds for one full loop (lower = faster)
+  const speed = 120; 
 
-  // Repeated 4x (2 identical halves) so the loop never shows a gap, even on wide screens
   const track = [...items, ...items, ...items, ...items];
 
   return (
-    // Mobile: normal flow (pushes content down, so it never covers Login / Track Order)
-    // md and up: absolute overlay at the top of the page (takes no space)
     <div
       role="region"
       aria-label="Site announcement"
@@ -32,7 +33,7 @@ const NewsAlert = () => {
             aria-hidden={i >= items.length}
             className="flex items-center"
           >
-            <span className="whitespace-nowrap px-8 font-hind-madurai text-[12px] font-medium uppercase tracking-[0.1em] text-white">
+            <span className="whitespace-nowrap px-3 font-hind-madurai text-[12px] font-medium uppercase tracking-[0.1em] text-white">
               {text}
             </span>
             {/* Round dot separator */}

@@ -287,11 +287,9 @@ export default function CorporateClient() {
       style={{ borderColor: "#f5d28a" }}
     >
       <p className="text-lg md:text-2xl font-bold leading-tight text-white">
-        Up to <span style={{ color: "#f5d28a" }}>15% off</span> on bulk orders
+        Expedite <span style={{ color: "#f5d28a" }}>Christmas</span> delivery Available.
       </p>
-      <p className="mt-1 text-xs md:text-sm uppercase tracking-widest text-white/90">
-        Valid until 31st DEC
-      </p>
+      
     </div>
 
     <div className="flex flex-col sm:flex-row sm:flex-nowrap gap-3 sm:gap-4">

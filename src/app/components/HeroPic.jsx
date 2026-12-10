@@ -56,7 +56,7 @@ const HeroPic = ({ data, isLoading: propLoading, isError: propError }) => {
             </p>
 
             <p className="hidden sm:block text-[#f2f2f2] drop-shadow-md text-xs md:text-sm lg:text-base max-w-md">
-              Up to 15% off on bulk orders
+             Expedite <span style={{ color: "#f5d28a" }}>Christmas</span> delivery Available.
             </p>
 
             <div className="flex items-center gap-1 md:gap-3 pointer-events-auto mt-0.5">

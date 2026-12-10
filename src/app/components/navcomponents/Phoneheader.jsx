@@ -48,10 +48,10 @@ const PhoneHeader = () => {
       {/* LEFT — Track Order */}
       <div>
         <Link
-          href="/order-tracking/"
+          href="/corporate/"
           className="flex items-center gap-1.5 text-white/85 hover:text-white transition-colors duration-200 group"
         >
-          <p className="text-[0.8rem] font-medium">Track Order</p>
+          <p className="text-[0.8rem] font-medium active:text-[#98022e] active:scale-90">Corporate Bulk Orders</p>
           {/* HEIGHT FIX: w-7 h-7 -> w-6 h-6 */}
           <span className="flex items-center justify-center w-6 h-6 rounded-full bg-white/[0.07] group-hover:bg-white/[0.12] transition-colors shrink-0">
             <Package size={13} strokeWidth={2} />

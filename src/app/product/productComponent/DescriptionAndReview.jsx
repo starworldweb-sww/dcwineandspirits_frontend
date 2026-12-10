@@ -113,7 +113,7 @@ const ASSISTANCE_BOX = {
   ticks: [
     "Secure payment by invoice",
     "Delivery to multiple addresses in states where wine shipping is permitted",
-    "A separate gift message for each recipient",
+    "A free gift message card for each recipient",
     "Tracking for every shipment",
   ],
   email: "contact@dcwineandspirits.com",
