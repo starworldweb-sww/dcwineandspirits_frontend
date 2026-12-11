@@ -6,10 +6,12 @@ import { FiX, FiUpload, FiFile, FiCheckCircle, FiAlertCircle } from "react-icons
 import { useBulkOrder } from "@/app/api/hooks/useContact";
 
 const ACCENT_HOVER = "#7e1a3c";
-const ACCENT = "#98022"
+const ACCENT = "#98022e"; // FIX: pehle "#98022" tha (invalid color)
+
 export default function BulkSubmitPopUp({ open, onClose }) {
   // ---------- State ----------
-  const [formData, setFormData] = useState({ name: "", email: "", mobile: "" });
+  // CHANGE: company add kiya (customer ki company)
+  const [formData, setFormData] = useState({ name: "", company: "", email: "", mobile: "" });
   const [selectedFile, setSelectedFile] = useState(null);
   const [fileName, setFileName] = useState("");
   const [parseStatus, setParseStatus] = useState(null); // "success" | "empty" | "error" | null
@@ -58,7 +60,7 @@ export default function BulkSubmitPopUp({ open, onClose }) {
 
   // ---------- Helpers ----------
   const resetState = () => {
-    setFormData({ name: "", email: "", mobile: "" });
+    setFormData({ name: "", company: "", email: "", mobile: "" }); // CHANGE
     setSelectedFile(null);
     setFileName("");
     setParseStatus(null);
@@ -130,6 +132,8 @@ export default function BulkSubmitPopUp({ open, onClose }) {
         // Exact match (not "includes") so a long title row like
         // "Bulk Order Form (E-Mail - contact@...)" never gets mistaken
         // for the actual "E-Mail ID" field row.
+        // Sirf column A (row[0]) ke labels dekhta hai, isliye recipients grid
+        // ka "Recipient Company Name" header isse mix nahi hota.
         const findValueByLabel = (candidates) => {
           for (const row of rows) {
             const label = normalize(row[0]);
@@ -142,12 +146,13 @@ export default function BulkSubmitPopUp({ open, onClose }) {
         };
 
         const name = findValueByLabel(["name"]);
+        const company = findValueByLabel(["company name", "company"]); // CHANGE
         const email = findValueByLabel(["e-mail id", "email id", "e-mail", "email"]);
         const mobile = findValueByLabel(["mobile no.", "mobile no", "mobile"]);
 
-        setFormData({ name, email, mobile });
+        setFormData({ name, company, email, mobile }); // CHANGE
 
-        if (!name && !email && !mobile) {
+        if (!name && !company && !email && !mobile) { // CHANGE
           setParseStatus("empty");
         } else {
           setParseStatus("success");
@@ -220,6 +225,9 @@ export default function BulkSubmitPopUp({ open, onClose }) {
     const next = {};
     if (!formData.name.trim()) next.name = "Name is required";
 
+    // Company optional hai. Required karna ho to ye line uncomment karo:
+    // if (!formData.company.trim()) next.company = "Company name is required";
+
     if (!formData.email.trim()) next.email = "E-mail is required";
     else if (!/^\S+@\S+\.\S+$/.test(formData.email)) next.email = "Enter a valid e-mail";
 
@@ -239,10 +247,11 @@ export default function BulkSubmitPopUp({ open, onClose }) {
     if (!validate()) return;
 
     // Step 3: build the multipart payload — field names must match the
-    // backend route (`bulkOrderFile`, `name`, `email`, `mobile_no`)
+    // backend route (`bulkOrderFile`, `name`, `company_name`, `email`, `mobile_no`)
     const payload = new FormData();
     payload.append("bulkOrderFile", selectedFile);
     payload.append("name", formData.name);
+    payload.append("company_name", formData.company); // CHANGE
     payload.append("email", formData.email);
     payload.append("mobile_no", formData.mobile);
 
@@ -343,8 +352,8 @@ export default function BulkSubmitPopUp({ open, onClose }) {
             )}
             {parseStatus === "empty" && (
               <p className="flex items-center gap-1.5 text-xs text-amber-600 mt-2">
-                <FiAlertCircle size={14} /> No Name/Email/Mobile found in this sheet — it looks
-                like the template wasn't filled in. Please enter details manually below.
+                <FiAlertCircle size={14} /> No Name/Company/Email/Mobile found in this sheet — it
+                looks like the template wasn't filled in. Please enter details manually below.
               </p>
             )}
             {parseStatus === "error" && (
@@ -371,6 +380,21 @@ export default function BulkSubmitPopUp({ open, onClose }) {
               style={{ borderColor: errors.name ? "#d9534f" : "#d9d9d9" }}
             />
             {errors.name && <p className="text-xs text-red-600 mt-1">{errors.name}</p>}
+          </div>
+
+          {/* Company Name (customer's company — NEW) */}
+          <div>
+            <label className="text-xs font-semibold block mb-1.5">Company Name</label>
+            <input
+              type="text"
+              name="company"
+              value={formData.company}
+              onChange={handleFieldChange}
+              placeholder="Auto-fetched from sheet"
+              className="w-full px-3 py-2.5 text-sm border rounded-[3px] outline-none focus:ring-1"
+              style={{ borderColor: errors.company ? "#d9534f" : "#d9d9d9" }}
+            />
+            {errors.company && <p className="text-xs text-red-600 mt-1">{errors.company}</p>}
           </div>
 
           {/* Email */}
@@ -412,8 +436,6 @@ export default function BulkSubmitPopUp({ open, onClose }) {
             type="submit"
             disabled={submitting}
             className="w-full bg-[#98022e] text-white py-3.5 font-semibold text-sm tracking-wide transition-colors cursor-pointer disabled:opacity-60 hover:bg-[#56031c]"
-         
-           
           >
             {submitting ? "Submitting..." : "Submit Order"}
           </button>

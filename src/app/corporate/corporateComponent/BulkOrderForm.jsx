@@ -26,6 +26,7 @@ const START_ROWS = 5;
 // Same column order as bulk-order-form.xlsx, so pasted Excel rows line up
 const ROW_FIELDS = [
   "recipient",
+  "company", // NEW (1): recipient's company name, right after the recipient name
   "address",
   "mobile",
   "product",
@@ -36,6 +37,7 @@ const ROW_FIELDS = [
 
 const COLUMNS = [
   { key: "recipient", label: "Recipients Name", required: true, w: "min-w-[10rem]" },
+  { key: "company", label: "Company Name", w: "min-w-[10rem]" }, // NEW (2): optional, so no `required`
   { key: "address", label: "Shipping Address", required: true, w: "min-w-[16rem]", multiline: true },
   { key: "mobile", label: "Mobile No.", w: "min-w-[9rem]" },
   { key: "product", label: "Product Name or Item Code", required: true, w: "min-w-[12rem]" },
@@ -62,6 +64,7 @@ const btnOutline =
 
 const emptyRow = () => ({
   recipient: "",
+  company: "", // NEW (3): starts empty for every new row
   address: "",
   mobile: "",
   product: "",
@@ -208,6 +211,7 @@ const buildPayload = (v) => ({
     .map((r, i) => ({
       srNo: i + 1,
       recipient: r.recipient.trim(),
+      company: String(r.company ?? "").trim(), // NEW (4): fixed, `line()` only exists in the backend
       address: r.address.trim(),
       mobile: r.mobile.trim() ? toPhone10(r.mobile) : "",
       product: r.product.trim(),
