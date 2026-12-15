@@ -12,6 +12,14 @@ import {
   Mail,
   Star,
 } from "lucide-react";
+// Social icons: sab ek hi pack (Font Awesome 6) se, taaki look consistent rahe
+import {
+  FaInstagram,
+  FaFacebookF,
+  FaXTwitter,
+  FaLinkedinIn,
+  FaYoutube,
+} from "react-icons/fa6";
 import NewsletterSection from "./NewsletterSection";
 // CHANGE 2: Same popup that the corporate page uses (keep the "Sumbit" spelling, it matches your file name)
 import BulkSubmitPopUp from "@/app/corporate/corporateComponent/BulkSumbitPopUp";
@@ -22,94 +30,6 @@ const hindMadurai = Hind_Madurai({
   weight: ["400", "500", "600", "700"],
   variable: "--font-hind-madurai",
 });
-
-// 1a. lucide-react dropped brand/logo icons (Facebook, Instagram, etc.) a
-// while back, so these are small hand-rolled SVGs in the same line-icon
-// style. Feel free to swap these for your own brand assets later.
-function FacebookIcon(props) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      {...props}
-    >
-      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-    </svg>
-  );
-}
-
-function InstagramIcon(props) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      {...props}
-    >
-      <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-    </svg>
-  );
-}
-
-function LinkedinIcon(props) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      {...props}
-    >
-      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
-      <rect x="2" y="9" width="4" height="12" />
-      <circle cx="4" cy="4" r="2" />
-    </svg>
-  );
-}
-
-function YoutubeIcon(props) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      {...props}
-    >
-      <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z" />
-      <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" />
-    </svg>
-  );
-}
-
-function TwitterIcon(props) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      {...props}
-    >
-      <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z" />
-    </svg>
-  );
-}
 
 // 1b. Real Trustpilot mark (green circle with the 5-pointed "star" bracket
 // glyph) and the real multi-colour Google "G" logo, used in the Review Us
@@ -183,31 +103,45 @@ const customerServiceLinksRight = [
   { label: "Contact", href: "/contact/" },
 ];
 
+// Social links: naya platform add karna ho toh Icon import karo aur ek object daal do.
+// background = platform ka brand color (Instagram ke liye gradient).
+// username   = hover pe icon ke niche yahi text dikhega.
 const socialLinks = [
   {
     label: "Facebook",
+    username: "dcwineandspirits.official",
     href: "https://www.facebook.com/dcwineandspirits.official/",
-    Icon: FacebookIcon,
+    Icon: FaFacebookF,
+    background: "#1877F2",
   },
   {
     label: "Instagram",
+    username: "@dcwineandspirits",
     href: "https://www.instagram.com/dcwineandspirits/",
-    Icon: InstagramIcon,
+    Icon: FaInstagram,
+    background:
+      "linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%)",
   },
   {
     label: "LinkedIn",
+    username: "dc-wine-spirits",
     href: "https://www.linkedin.com/company/dc-wine-spirits/",
-    Icon: LinkedinIcon,
+    Icon: FaLinkedinIn,
+    background: "#0A66C2",
   },
   {
     label: "YouTube",
+    username: "@dcwineandspirits",
     href: "https://www.youtube.com/@dcwineandspirits/",
-    Icon: YoutubeIcon,
+    Icon: FaYoutube,
+    background: "#FF0000",
   },
   {
-    label: "Twitter",
+    label: "X",
+    username: "@dcwine_spirits",
     href: "https://x.com/dcwine_spirits/",
-    Icon: TwitterIcon,
+    Icon: FaXTwitter,
+    background: "#000000",
   },
 ];
 
@@ -427,18 +361,37 @@ export default function Footer() {
             <div className="flex flex-wrap items-center justify-center gap-4">
               <span className="text-lg font-bold text-gray-800">Follow Us</span>
               <div className="flex flex-wrap items-center gap-3">
-                {socialLinks.map(({ label, href, Icon }) => (
-                  <a
-                    key={label}
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={label}
-                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#8a1538] text-white transition hover:bg-[#6d1029] active:ring-2 active:ring-[#6d1029] active:ring-offset-2 focus:ring-2 focus:ring-[#6d1029] focus:ring-offset-2 focus:outline-none"
-                  >
-                    <Icon width={16} height={16} />
-                  </a>
-                ))}
+                {socialLinks.map(
+                  ({ label, username, href, Icon, background }) => (
+                    // "group" wrapper - isi pe hover karne se username tooltip dikhega.
+                    // "relative" isliye taaki tooltip icon ke hisaab se position ho.
+                    <div key={label} className="group relative">
+                      <a
+                        href={href}
+                        title={label}
+                        aria-label={label}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        // Round button: 36px, white border, hover pe thoda bada + halka fade
+                        style={{ background }}
+                        className="w-9 h-9 shrink-0 rounded-full flex items-center justify-center border border-white text-white hover:opacity-80 hover:scale-110 transition-all cursor-pointer"
+                      >
+                        {/* Icon ka size yahan se badal sakte ho (16 = chhota, 20 = bada) */}
+                        <Icon size={16} />
+                      </a>
+
+                      {/* Username tooltip - icon ke niche, animation ke saath.
+                          Normal state: invisible + thoda neeche (translate-y-1)
+                          Hover state : visible + apni jagah pe aa jata hai (translate-y-0)
+                          pointer-events-none = tooltip pe mouse jaane se hover na tute */}
+                      <span className="pointer-events-none absolute left-1/2 top-full z-20 mt-2 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded-md border border-[#C1A983]/40 bg-[#111111] px-2.5 py-1 text-[11px] tracking-wide text-[#C1A983] opacity-0 shadow-[0_4px_12px_rgba(0,0,0,0.5)] transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100">
+                        {/* Chhota arrow jo tooltip ko icon se jodta hai */}
+                        <span className="absolute -top-1 left-1/2 h-2 w-2 -translate-x-1/2 rotate-45 border-l border-t border-[#C1A983]/40 bg-[#111111]" />
+                        {username}
+                      </span>
+                    </div>
+                  ),
+                )}
               </div>
             </div>
 

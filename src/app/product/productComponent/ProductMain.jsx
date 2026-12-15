@@ -623,13 +623,13 @@ export default function ProductMain({ product }) {
                           <div key={key}>
                             <div className="flex items-center gap-2 mb-1">
                               {label}
-                            <span className="text-sm text-gray-500 block font-semibold mb-1 ">(Max 100 Characters)</span>
+                            <span className="text-sm text-gray-500 block font-semibold mb-1 ">(Max 300 Characters)</span>
                            </div>
                             
                             <textarea
                               id={`option-${key}`}
                               rows={4}
-                              maxLength={100}
+                              maxLength={300}
                               value={currentValue}
                               onChange={(e) =>
                                 setOptionValue(key, e.target.value)
