@@ -1,10 +1,8 @@
 const NewsAlert = () => {
   
   const items = [
-    "Christmas delivery: order by [Dec 18]",
-    "Express Christmas shipping to [Dec 21]",
     "Free gift message card with every order",
-    "New Year's Eve: order by [Dec 23]",
+    "Send corporate gifts to multiple addresses",
     "Shipped by UPS - Most US states",
   ];
 
